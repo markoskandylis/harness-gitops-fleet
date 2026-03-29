@@ -1,0 +1,41 @@
+clusterName: spoke-2
+harnessAgent:
+  enabled: true
+  metadata:
+    name: "spoke2-agent"
+  spec:
+    name: "spoke2-agent"
+    operator: "ARGO"
+    scope: "PROJECT"
+    type: "MANAGED_ARGO_PROVIDER"
+    projectId: "<YOUR_HARNESS_PROJECT_ID>"
+    apiKeySecretRef: "harness-api-key-secret"
+    tokenSecretRef: "spoke-2-agent-token"
+    projectMapping:
+      projectId: "<YOUR_HARNESS_PROJECT_ID>"
+      AppProject: "default"
+gitopsAgent:
+  enabled: true
+  argo-cd:
+    crds:
+      install: false
+      keep: true
+    configs:
+      cm:
+        cluster.inClusterEnabled: "false"
+  harness:
+    identity:
+      accountIdentifier: "<YOUR_HARNESS_ACCOUNT_ID>"
+      orgIdentifier: "<YOUR_HARNESS_ORG_ID>"
+      projectIdentifier: "<YOUR_HARNESS_PROJECT_ID>"
+      agentIdentifier: "spoke_2"
+    configMap:
+      http:
+        tlsEnabled: false
+        agentHttpTarget: "https://app.harness.io/gitops"
+      logLevel: "info"
+    argocdHarnessPlugin:
+      enabled: false
+  agent:
+    existingSecrets:
+      agentToken: "spoke-2-agent-token"
