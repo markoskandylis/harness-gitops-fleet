@@ -1,0 +1,26 @@
+# Spoke cluster — API key + cluster registration
+# Copy this file per spoke: spoke-1.yaml, spoke-2.yaml, etc.
+clusterName: <YOUR_SPOKE_CLUSTER_NAME>
+namespace: harness-agent
+destinationCluster: <YOUR_HUB_CLUSTER_NAME>
+
+# Secret store config
+secretStore:
+  enabled: false
+  kind: ClusterSecretStore
+  name: "<YOUR_SECRET_STORE_NAME>"
+  # region: "<YOUR_AWS_REGION>"         # Uncomment for AWS SecretStore
+  # role: "<YOUR_IAM_ROLE_ARN>"         # Uncomment for cross-account access
+
+# Harness API key
+apiKey:
+  targetSecretName: harness-api-key-secret
+  secretManagerKey: "<YOUR_SECRET_MANAGER_KEY>"    # e.g. "harness/api-key" or AWS SM ARN
+
+# Cluster registration — creates ArgoCD cluster secret on the hub
+# The secret backend must contain a JSON with keys: server, config, metadata, addons
+# matching the structure Terraform creates in AWS Secrets Manager.
+clusterRegistration:
+  enabled: true
+  server: remote
+  secretManagerSecretName: "<YOUR_CLUSTER_SECRET_MANAGER_KEY>"  # e.g. "harness/cluster/spoke-1" or AWS SM ARN
